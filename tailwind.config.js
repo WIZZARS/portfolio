@@ -4,15 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0a0a0a',
-        surface: '#111111',
-        'surface-2': '#1a1a1a',
-        accent: '#7c6ff7',
-        'accent-dim': '#5a4fc4',
-        'text-primary': '#f0f0f0',
-        'text-muted': '#a0a0a0',
-        'text-subtle': '#555555',
-        border: '#2a2a2a',
+        bg: '#11100f',
+        surface: '#191715',
+        'surface-2': '#211e1b',
+        accent: '#d49a76',
+        'accent-dim': '#a96f4d',
+        'text-primary': '#f3eee9',
+        'text-muted': '#b5ada5',
+        'text-subtle': '#8a8178',
+        border: '#39332e',
       },
       fontFamily: {
         display: ['"Instrument Serif"', 'serif'],

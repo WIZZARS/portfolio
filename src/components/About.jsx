@@ -82,26 +82,26 @@ export default function About() {
           <div className="pt-4 lg:pt-24">
             <div className="about-stats grid grid-cols-2 gap-y-12 gap-x-8 mb-16">
               {[
-                { value: '3+', label: 'Projects shipped' },
-                { value: '3', label: 'Months @ RBG.AI' },
-                { value: '9+', label: 'Certifications' },
-                { value: '2026', label: 'Graduation Year' },
+                { value: 'React + Python', label: 'My everyday tools' },
+                { value: 'Web + mobile', label: 'Things I’ve built' },
+                { value: 'Coimbatore', label: 'Where I study and build' },
+                { value: 'Nepal roots', label: 'A little more about me' },
               ].map((stat) => (
                 <div key={stat.label} className="about-stat flex flex-col gap-2">
-                  <span className="font-display text-5xl md:text-6xl text-text-primary">
+                  <span className="font-display text-3xl md:text-4xl text-text-primary">
                     {stat.value}
                   </span>
-                  <span className="text-text-muted text-sm font-medium uppercase tracking-wider">{stat.label}</span>
+                  <span className="text-text-muted text-sm font-medium tracking-wide">{stat.label}</span>
                 </div>
               ))}
             </div>
 
             {/* Premium Code Block */}
-            <div className="bg-surface-2/40 border border-border/60 p-8">
+            <div className="group relative bg-surface-2/40 border border-border/60 p-8 transition-all duration-500 hover:border-accent/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/30">
               <div className="flex items-center gap-2 mb-6">
-                <span className="w-2.5 h-2.5 bg-text-subtle/30" />
-                <span className="w-2.5 h-2.5 bg-text-subtle/30" />
-                <span className="w-2.5 h-2.5 bg-text-subtle/30" />
+                <span className="w-2.5 h-2.5 rounded-full bg-text-subtle/30 group-hover:bg-[#f43f5e]/70 transition-colors duration-300" />
+                <span className="w-2.5 h-2.5 rounded-full bg-text-subtle/30 group-hover:bg-accent/80 transition-colors duration-300 delay-75" />
+                <span className="w-2.5 h-2.5 rounded-full bg-text-subtle/30 group-hover:bg-emerald-400/70 transition-colors duration-300 delay-150" />
                 <span className="ml-3 text-text-subtle text-xs tracking-widest uppercase font-semibold">prabik.js</span>
               </div>
               <pre className="font-mono text-sm text-text-muted leading-relaxed overflow-x-auto">
@@ -110,7 +110,7 @@ export default function About() {
   currently: 'building E-Connect @ RBG.AI',
   learning: ['AI/ML', 'Mobile Dev'],
   coffee: true,
-};`}
+};`}<span className="inline-block w-2 h-4 ml-1 align-middle bg-accent cursor-blink" />
               </pre>
             </div>
           </div>

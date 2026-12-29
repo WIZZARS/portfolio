@@ -46,13 +46,20 @@ export default function Certifications() {
 
         <div className="certs-list grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
           {certifications.map((cert, idx) => (
-            <div key={idx} className="cert-item group flex flex-col gap-1 border-b border-border pb-6">
+            <div
+              key={idx}
+              className="cert-item relative group flex flex-col gap-1 border-b border-border pb-6 transition-transform duration-300 hover:translate-x-1.5"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-accent origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out"
+              />
               <h3 className="font-display text-2xl text-text-primary group-hover:text-accent transition-colors duration-300">
                 {cert.name}
               </h3>
               <div className="flex items-center gap-3 mt-2 text-sm font-medium">
                 <span className="text-text-primary">{cert.issuer}</span>
-                <span className="text-text-subtle text-xs px-2 py-0.5 border border-border rounded-full">{cert.date}</span>
+                <span className="text-text-subtle text-xs px-2 py-0.5 border border-border rounded-full group-hover:border-accent/50 transition-colors duration-300">{cert.date}</span>
               </div>
             </div>
           ))}

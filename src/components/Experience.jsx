@@ -56,8 +56,8 @@ export default function Experience() {
       // Light up the nodes perfectly as the line hits them (at 50% viewport)
       gsap.utils.toArray('.timeline-node').forEach((node) => {
         const isBranched = node.classList.contains('branched-node');
-        const glowColor = isBranched ? 'rgba(0,240,255,0.8)' : 'rgba(124,111,247,0.8)';
-        const bgColor = isBranched ? '#00f0ff' : '#7c6ff7';
+        const glowColor = isBranched ? 'rgba(212,154,118,0.8)' : 'rgba(124,111,247,0.8)';
+        const bgColor = '#d49a76';
 
         gsap.to(node, {
           backgroundColor: bgColor,
@@ -150,19 +150,19 @@ export default function Experience() {
                       {/* --- ACTIVE CYAN HIGHLIGHT BRANCH (Masked for perfect sync) --- */}
                       <div className="absolute inset-0 branch-active-container pointer-events-none z-10" style={{ clipPath: 'inset(0 0 100% 0)' }}>
                         <svg className="absolute left-[16.5px] md:left-[32.5px] top-0 w-[16px] md:w-[32px] h-[48px] overflow-visible hidden md:block" fill="none">
-                          <path d="M 0 0 C 0 24, 32 24, 32 48" stroke="#00f0ff" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(0,240,255,0.6))'}} />
+                          <path d="M 0 0 C 0 24, 32 24, 32 48" stroke="#d49a76" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(212,154,118,0.6))'}} />
                         </svg>
                         <svg className="absolute left-[16.5px] md:left-[32.5px] top-0 w-[16px] h-[48px] overflow-visible md:hidden" fill="none">
-                          <path d="M 0 0 C 0 24, 16 24, 16 48" stroke="#00f0ff" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(0,240,255,0.6))'}} />
+                          <path d="M 0 0 C 0 24, 16 24, 16 48" stroke="#d49a76" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(212,154,118,0.6))'}} />
                         </svg>
                         
-                        <div className="absolute left-[31.5px] md:left-[63.5px] top-[48px] bottom-[48px] w-[2px] bg-[#00f0ff] shadow-[0_0_10px_rgba(0,240,255,0.6)]"></div>
+                        <div className="absolute left-[31.5px] md:left-[63.5px] top-[48px] bottom-[48px] w-[2px] bg-[#d49a76] shadow-[0_0_10px_rgba(212,154,118,0.6)]"></div>
 
                         <svg className="absolute left-[16.5px] md:left-[32.5px] bottom-0 w-[16px] md:w-[32px] h-[48px] overflow-visible hidden md:block" fill="none">
-                          <path d="M 32 0 C 32 24, 0 24, 0 48" stroke="#00f0ff" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(0,240,255,0.6))'}} />
+                          <path d="M 32 0 C 32 24, 0 24, 0 48" stroke="#d49a76" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(212,154,118,0.6))'}} />
                         </svg>
                         <svg className="absolute left-[16.5px] md:left-[32.5px] bottom-0 w-[16px] h-[48px] overflow-visible md:hidden" fill="none">
-                          <path d="M 16 0 C 16 24, 0 24, 0 48" stroke="#00f0ff" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(0,240,255,0.6))'}} />
+                          <path d="M 16 0 C 16 24, 0 24, 0 48" stroke="#d49a76" strokeWidth="2" style={{filter: 'drop-shadow(0 0 6px rgba(212,154,118,0.6))'}} />
                         </svg>
                       </div>
                     </>

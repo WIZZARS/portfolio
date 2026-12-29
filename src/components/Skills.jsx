@@ -52,14 +52,35 @@ export default function Skills() {
               </h3>
               <ul className="flex flex-col gap-3">
                 {cat.items.map((skill) => (
-                  <li key={skill} className="text-text-muted text-base font-body font-light group flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-border group-hover:bg-accent transition-colors" />
-                    <span className="group-hover:text-text-primary transition-colors">{skill}</span>
+                  <li
+                    key={skill}
+                    className="text-text-muted text-base font-body font-light group flex items-center gap-3 cursor-default transition-transform duration-300 hover:translate-x-1.5"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-border group-hover:bg-accent group-hover:scale-150 transition-all duration-300" />
+                    <span className="group-hover:text-text-primary transition-colors duration-300">{skill}</span>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* Seamless infinite toolkit marquee (pauses on hover) */}
+        <div
+          aria-hidden="true"
+          className="marquee-wrap mt-24 md:mt-32 border-y border-border/50 py-6 overflow-hidden select-none"
+        >
+          <div className="marquee-track flex items-center gap-12 pr-12">
+            {[...skills.flatMap((c) => c.items), ...skills.flatMap((c) => c.items)].map((item, idx) => (
+              <span
+                key={`${item}-${idx}`}
+                className="flex items-center gap-12 font-display text-3xl md:text-4xl text-text-subtle/60 hover:text-accent transition-colors duration-300 whitespace-nowrap"
+              >
+                <span className={idx % 2 === 1 ? 'italic' : ''}>{item}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-accent/60" />
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

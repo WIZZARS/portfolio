@@ -6,7 +6,7 @@
 export const identity = {
   name: 'Prabik Raj Tripathi',
   role: 'Full-Stack Developer',
-  tagline: 'I build software that solves real problems for real people.',
+  tagline: 'I’m a developer who likes turning messy, everyday problems into tools people can actually use.',
   location: 'Coimbatore, Tamil Nadu, India',
   email: 'prabiktripathi543@gmail.com',
   phone: ['+91 6381726102', '+977 9863831003'],
@@ -17,8 +17,8 @@ export const identity = {
 
 export const about = {
   paragraphs: [
-    "I'm Prabik, a full-stack developer and CS student at Sri Ramakrishna Engineering College, currently interning at RBG.AI. I like building software that solves real problems for real people — whether that's an HR platform used daily inside a company, a clinic management app for small clinics in Nepal, or an AI interview coach that gives people a way to actually practice.",
-    "My stack is JavaScript, TypeScript, and Python — React and React Native on the frontend, FastAPI and Postgres/MongoDB on the backend. I'm still early in my career, but I'd rather ship something imperfect and real than something polished and theoretical.",
+    "Hey, I’m Prabik. I’m a computer science student and full-stack developer who enjoys taking an idea from a rough sketch to something people can use. So far, that’s meant working on an HR platform with a small team, building a clinic app with Nepal in mind, and making interview practice feel a little less intimidating.",
+    "Most days I work with React, TypeScript, Python, FastAPI, and databases. I care about the details behind a feature too: what happens when a real person taps the button, what can go wrong, and whether the tool still makes sense the next day. I’m learning as I build, and I’m happiest when the work is useful to someone beyond me.",
   ],
 };
 
@@ -125,9 +125,9 @@ export const projects = [
       problem: 'The organization suffered from fragmented HR processes, relying on manual attendance tracking and approval chains that were highly susceptible to human error, leading to payroll inaccuracies and significant operational delays.',
       solution: 'I architected a comprehensive internal platform using FastAPI and React.js. It provides robust shift management, an automated multi-level approval workflow, and a fully secured RBAC system to streamline HR operations.',
       results: [
-        { value: '100%', label: 'DATA ACCURACY' },
-        { value: '-85%', label: 'MANUAL ERRORS' },
-        { value: '3x', label: 'PROCESSING SPEED' }
+        { value: 'Attendance', label: 'Flexible clock-in sessions' },
+        { value: 'Approvals', label: 'Reusable role-based workflow' },
+        { value: 'Access', label: 'Role-based permissions' }
       ]
     }
   },
@@ -142,11 +142,11 @@ export const projects = [
     highlights: [
       'Patient record management, appointment scheduling, and billing management system.',
       'Multilingual support — English & Nepali.',
-      'Currently in testing phase with an APK available for demonstration.',
+      'Currently testing the core flows; a demo build will be linked here when it is ready.',
     ],
     tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
     github: null,
-    demo: '/clinic-sathi.apk',
+    demo: null,
     color: '#34d399',
     layout: 'mobile',
     media: [
@@ -161,9 +161,9 @@ export const projects = [
       problem: 'Small clinics predominantly rely on paper-based records, making patient history retrieval slow and appointment scheduling chaotic. Existing digital solutions are often too expensive and lack localized language support.',
       solution: 'Developed a mobile-first platform using React Native and Supabase, offering intuitive appointment scheduling, secure patient record management, and bilingual support (English & Nepali) tailored for local healthcare providers.',
       results: [
-        { value: '2+', label: 'LANGUAGES' },
-        { value: '0', label: 'PAPER RECORDS' },
-        { value: '10x', label: 'FASTER RETRIEVAL' }
+        { value: 'English + Nepali', label: 'Bilingual experience' },
+        { value: 'Patients', label: 'Records in one place' },
+        { value: 'Appointments', label: 'Scheduling and details' }
       ]
     }
   },
@@ -196,9 +196,9 @@ export const projects = [
       problem: 'Students often struggle with technical interviews due to a lack of realistic practice environments and actionable feedback on their body language, eye contact, and communication skills.',
       solution: 'Built a real-time, browser-based AI platform utilizing Groq LLaMA 3.3 for conversational AI, Whisper for voice transcription, and MediaPipe for live face and posture tracking via WebAssembly.',
       results: [
-        { value: '70B', label: 'LLaMA MODEL' },
-        { value: '10 FPS', label: 'LIVE TRACKING' },
-        { value: '6', label: 'EVAL DIMENSIONS' }
+        { value: 'Practice', label: 'Resume-aware interviews' },
+        { value: 'Coaching', label: 'Feedback after answers' },
+        { value: 'Review', label: 'Session report to revisit' }
       ]
     }
   },

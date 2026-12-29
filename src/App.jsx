@@ -34,6 +34,9 @@ export default function App() {
 
   // ── Lenis smooth scroll, synced with ScrollTrigger ──────────────
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -41,13 +44,15 @@ export default function App() {
       touchMultiplier: 1.5,
     });
 
+    // Expose globally so Navbar anchors scroll via Lenis smoothly
+    window.__lenis = lenis;
+
     // Sync Lenis scroll position to ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
     // Drive Lenis via GSAP ticker so both share the same RAF loop
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const raf = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     // Refresh ScrollTrigger once everything is loaded
@@ -60,8 +65,9 @@ export default function App() {
 
     return () => {
       window.removeEventListener('load', onLoad);
+      gsap.ticker.remove(raf);
+      delete window.__lenis;
       lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
     };
   }, []);
 

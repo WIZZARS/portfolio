@@ -22,8 +22,13 @@
   }
 
   ::selection {
-    background: #7c6ff7;
-    color: #f0f0f0;
+    background: #d49a76;
+    color: #11100f;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d49a76;
+    outline-offset: 4px;
   }
 
   /* Scrollbar - Dark Theme */
@@ -69,8 +74,8 @@
   .btn-primary {
     @apply inline-flex items-center gap-2 px-8 py-4 rounded-full bg-text-primary text-bg
            font-body font-medium text-sm tracking-wide
-           transition-transform duration-300
-           hover:scale-105 active:scale-95;
+           transition-colors duration-300
+           hover:bg-accent hover:text-bg;
   }
 
   .btn-ghost {
@@ -145,6 +150,35 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none; /* Chrome, Safari and Opera */
   }
+
+  /* Smooth infinite marquee for toolkit strip */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink-cursor 1.05s steps(1) infinite;
 }
 
 /* ──────────────────────────────────────────

@@ -1,59 +1,79 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { FiX, FiGithub, FiExternalLink, FiArrowRight, FiPlay, FiImage } from 'react-icons/fi';
 
-export default function ProjectDetail({ project, onClose, nextProject }) {
+export default function ProjectDetail({ project, onClose, nextProject, onSelectProject }) {
   const containerRef = useRef(null);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
 
+  const mediaCount = project?.media?.length || 0;
+  const mediaCountRef = useRef(mediaCount);
+
   useEffect(() => {
-    if (!project?.media?.length) return;
+    mediaCountRef.current = mediaCount;
+  }, [mediaCount]);
 
-    const currentMedia = project.media[activeMediaIndex];
-    let timer;
+  const handleClose = useCallback(() => {
+    gsap.to(containerRef.current, {
+      y: '100%',
+      duration: 0.55,
+      ease: 'power3.in',
+      onComplete: onClose,
+    });
+  }, [onClose]);
 
-    // Only auto-advance if it's an image or placeholder without a real video playing
-    if (currentMedia.type !== 'video' || !currentMedia.url) {
-      timer = setTimeout(() => {
-        setActiveMediaIndex((prev) => (prev + 1) % project.media.length);
-      }, 800);
+  const nextSlide = () => {
+    if (mediaCountRef.current > 1) {
+      setActiveMediaIndex((prev) => (prev + 1) % mediaCountRef.current);
     }
+  };
 
-    return () => clearTimeout(timer);
-  }, [activeMediaIndex, project]);
+  const handleSwitchProject = (target) => {
+    setActiveMediaIndex(0);
+    if (containerRef.current) {
+      containerRef.current.scrollTop = 0;
+    }
+    onSelectProject(target);
+  };
 
   useEffect(() => {
     // Lock body scroll
     document.body.style.overflow = 'hidden';
-    
-    // Animate in
-    gsap.fromTo(containerRef.current,
-      { y: '100%' },
-      { y: '0%', duration: 0.8, ease: 'power4.inOut' }
-    );
 
-    // Keyboard navigation (ESC to close)
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
+      tl.fromTo(
+        containerRef.current,
+        { y: '100%' },
+        { y: '0%', duration: 0.75, ease: 'power4.inOut' }
+      ).fromTo(
+        '.pd-reveal',
+        { y: 28, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.08, duration: 0.65, ease: 'power3.out' },
+        '-=0.25'
+      );
+    }, containerRef);
+
+    // Keyboard navigation (ESC to close, Left/Right arrows for deck)
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         handleClose();
+      } else if (e.key === 'ArrowRight') {
+        setActiveMediaIndex((prev) => (mediaCountRef.current > 1 ? (prev + 1) % mediaCountRef.current : prev));
+      } else if (e.key === 'ArrowLeft') {
+        setActiveMediaIndex((prev) =>
+          mediaCountRef.current > 1 ? (prev - 1 + mediaCountRef.current) % mediaCountRef.current : prev
+        );
       }
     };
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      ctx.revert();
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
-
-  const handleClose = () => {
-    gsap.to(containerRef.current, {
-      y: '100%',
-      duration: 0.6,
-      ease: 'power3.in',
-      onComplete: onClose
-    });
-  };
+  }, [handleClose]);
 
   if (!project || !project.caseStudy) return null;
 
@@ -62,6 +82,9 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
   return (
     <div 
       ref={containerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-study-title"
       className="fixed inset-0 z-50 bg-bg overflow-y-auto overflow-x-hidden selection:bg-accent selection:text-white"
       data-lenis-prevent="true"
     >
@@ -71,6 +94,7 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
           [ Case Study ]
         </span>
         <button 
+          aria-label="Close case study"
           onClick={handleClose}
           className="group flex items-center justify-center w-12 h-12 rounded-full border border-border hover:border-accent transition-colors duration-300"
         >
@@ -80,12 +104,12 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-32">
         {/* Header Section */}
-        <div className="mb-8">
-          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-text-primary uppercase leading-[0.9] tracking-tight">
+        <div className="mb-8 pd-reveal">
+          <h1 id="case-study-title" className="font-display text-4xl md:text-6xl lg:text-7xl text-text-primary leading-[0.9] tracking-tight">
             {project.title}
           </h1>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-24 border-t border-border pt-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-24 border-t border-border pt-8 pd-reveal">
             <div className="md:col-span-1 flex flex-col gap-8">
               <div>
                 <p className="text-xs font-mono text-text-muted mb-2 uppercase tracking-widest">Role</p>
@@ -128,11 +152,11 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
                   const isFront = distance === 0;
 
                   return (
-                    <div 
+                    <div
                       key={idx}
-                      className="absolute inset-0 w-full h-full bg-surface border-2 md:border-4 border-text-primary transition-all duration-150 ease-in-out cursor-pointer"
-                      onClick={() => setActiveMediaIndex((prev) => (prev + 1) % project.media.length)}
-                      style={{ 
+                      onClick={() => (isFront ? nextSlide() : setActiveMediaIndex(idx))}
+                      className="absolute inset-0 w-full h-full bg-surface border-2 md:border-4 border-text-primary transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                      style={{
                         boxShadow: isFront ? `12px 12px 0px ${project.color}` : 'none',
                         zIndex: project.media.length - distance,
                         transform: `translate(${distance * 12}px, ${distance * 12}px) scale(${1 - distance * 0.03})`,
@@ -143,12 +167,11 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
                         m.type === 'video' ? (
                           <video 
                             src={m.url} 
-                            autoPlay={isFront}
+                            controls
                             loop={false}
                             muted 
                             playsInline 
                             className="w-full h-full object-cover"
-                            onEnded={() => setActiveMediaIndex((prev) => (prev + 1) % project.media.length)}
                           />
                         ) : (
                           <img src={m.url} alt={`${project.title} screenshot ${idx}`} className="w-full h-full object-cover" />
@@ -174,6 +197,8 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
                 {project.media?.map((_, idx) => (
                   <button 
                     key={idx}
+                    aria-label={`Show ${project.title} screenshot ${idx + 1}`}
+                    aria-pressed={idx === activeMediaIndex}
                     onClick={() => setActiveMediaIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-300 ${idx === activeMediaIndex ? 'w-8 bg-text-primary' : 'w-2 bg-border'}`}
                   />
@@ -214,23 +239,22 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
 
         {/* Results */}
         <div className="mb-24">
-          <h2 className="text-xl font-bold text-center uppercase tracking-widest mb-12">The Results</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <h2 className="text-xl font-bold uppercase tracking-widest mb-8">What it includes</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border-y border-border">
             {caseStudy.results.map((result, idx) => (
               <div 
                 key={idx}
-                className="bg-[#f59e0b] text-black p-8 text-center border-2 border-black relative transform hover:-translate-y-1 transition-transform"
-                style={{ boxShadow: '6px 6px 0px rgba(255,255,255,0.1)' }}
+                className="bg-transparent px-6 py-8 text-left border-b sm:border-b-0 sm:border-r last:border-0 border-border"
               >
-                <div className="font-display text-5xl md:text-6xl font-bold mb-2 tracking-tighter">{result.value}</div>
-                <div className="font-mono text-xs uppercase tracking-widest font-bold opacity-80">{result.label}</div>
+                <div className="font-display text-2xl md:text-3xl text-accent mb-3">{result.value}</div>
+                <div className="text-sm text-text-muted leading-relaxed">{result.label}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Tech Stack */}
-        <div className="text-center mb-32 border-t border-border pt-16">
+        <div className="text-center mb-24 border-t border-border pt-16">
           <h2 className="text-sm font-bold uppercase tracking-widest mb-8 text-text-muted">Tech Stack</h2>
           <div className="flex flex-wrap justify-center gap-4">
             {project.tech.map((t) => (
@@ -240,6 +264,21 @@ export default function ProjectDetail({ project, onClose, nextProject }) {
             ))}
           </div>
         </div>
+
+        {/* Next Project CTA */}
+        {nextProject && onSelectProject && (
+          <div className="border-t border-border pt-16 flex flex-col items-center text-center">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-subtle mb-4">Next Case Study</p>
+            <button
+              type="button"
+              onClick={() => handleSwitchProject(nextProject)}
+              className="group inline-flex items-center gap-4 font-display text-4xl md:text-6xl text-text-primary hover:text-accent transition-colors duration-300"
+            >
+              <span>{nextProject.title}</span>
+              <FiArrowRight className="text-accent transition-transform duration-300 group-hover:translate-x-2" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

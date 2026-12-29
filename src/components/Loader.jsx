@@ -101,7 +101,7 @@ export default function Loader({ onComplete }) {
           ref={spotlightRef}
           className="pointer-events-none absolute w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full opacity-[0.08] -translate-x-1/2 -translate-y-1/2"
           style={{
-            background: 'radial-gradient(circle, #7c6ff7 0%, transparent 70%)',
+            background: 'radial-gradient(circle, #d49a76 0%, transparent 70%)',
             filter: 'blur(50px)',
           }}
         />
